@@ -63,7 +63,7 @@ local function idFromSrc(src)
 end
 
 --- The current source being parsed for documents inclusion.
-local current_src = PANDOC_STATE.input_files[1]
+local current_src = PANDOC_STATE.input_files[1] ---@type string|nil
 if current_src == '-' then
   current_src = nil
 end
@@ -360,7 +360,7 @@ local function loadDocument(src, format_name, readerOptions, filtersAttrValue, s
     if success then
       doc = doc_or_error
     else
-      log_warn(doc_or_error)
+      log_warn(tostring(doc_or_error))
     end
   end
   -- apply optional filters
@@ -382,7 +382,7 @@ local function loadDocument(src, format_name, readerOptions, filtersAttrValue, s
       log_warn('picking the elements with at least one of the classes: ' ..
         table_concat(matching_classes, ',') .. '"')
     end
-    local blocks = pandoc.List()
+    local blocks = pandoc.List() ---@type List<Block>
     doc:walk({
       Blocks = function(bb)
         for j = 1, #bb do
