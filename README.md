@@ -277,6 +277,8 @@ It ouputs a JSON object like this:
 ```
 
 The `children` field is an array of objects with the same `format`, `id`, `sha1` and `src` fields.
+The root and each child also include an optional `title` field containing the text of the first
+header found in that document; if there is no header, `title` is omitted.
 
 If the main document's direct children include other documents as well, they'll have a `children` field, otherwise they won't have it.
 
@@ -305,4 +307,4 @@ You'll get a JSON like this:
 
 ## Version
 
-The current version is 0.7.1 (2026, October 14th).
+The current version is 0.7.1 (2026, December 16th).
