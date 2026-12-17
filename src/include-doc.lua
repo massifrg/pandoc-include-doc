@@ -1,7 +1,5 @@
 --- A Pandoc filter to recursively include sub-documents.
 
----@module "pandoc-types-annotations"
-
 local PANDOC_STATE              = PANDOC_STATE
 local PANDOC_WRITER_OPTIONS     = PANDOC_WRITER_OPTIONS or {}
 local VARIABLES                 = PANDOC_WRITER_OPTIONS.variables or {}
